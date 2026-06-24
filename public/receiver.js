@@ -75,17 +75,33 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log(`Attempting to connect WebSocket (Attempt ${reconnectAttempts + 1}/${MAX_RECONNECT_ATTEMPTS})...`);
         statusDiv.textContent = `Connecting to signaling server (Attempt ${reconnectAttempts + 1})...`;
 
-        ws = new WebSocket(`wss://${location.host}`);
+        // Tailscale HTTPS 웹소켓 주소 (예: wss://내-맥북-Tailscale-이름.ts.net:포트)
+        // 실제 배포 시에는 아래 주석 처리된 라인을 사용하고, YOUR_TAILSCALE_DOMAIN_OR_IP 부분을 실제 값으로 변경하세요.
+        // ws = new WebSocket(`wss://YOUR_TAILSCALE_DOMAIN_OR_IP:8080`);
+        ws = new WebSocket(`wss://${location.host}`); // 현재 페이지의 호스트를 사용 (개발용)
 
-        ws.onopen = () => {
+        ws.onopen = async () => {
             console.log('Connected to WebSocket server');
-            statusDiv.textContent = 'Connected to signaling server. Waiting for sender...';
+            statusDiv.textContent = 'Connected to signaling server. Creating WebRTC offer...';
             reconnectAttempts = 0; // 성공적으로 연결되면 재연결 시도 횟수 초기화
             if (reconnectIntervalId) {
                 clearInterval(reconnectIntervalId);
                 reconnectIntervalId = null;
             }
+
             createPeerConnection(); // WebSocket 연결 시 PeerConnection 미리 생성
+
+            try {
+                // Receiver가 먼저 offer를 생성하여 전송
+                const offer = await peerConnection.createOffer();
+                await peerConnection.setLocalDescription(offer);
+                console.log('Sending offer:', peerConnection.localDescription);
+                sendMessage({ type: 'offer', sdp: peerConnection.localDescription });
+                statusDiv.textContent = 'Offer sent. Waiting for answer from sender...';
+            } catch (error) {
+                console.error('Error creating offer:', error);
+                statusDiv.textContent = `Error creating offer: ${error.message}`;
+            }
         };
 
         ws.onmessage = async event => {
@@ -98,22 +114,25 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
-                if (message.type === 'offer') {
-                    console.log('Received offer:', message.sdp);
+                // Receiver는 offer를 보내고 answer를 받아야 함
+                if (message.type === 'answer') {
+                    console.log('Received answer:', message.sdp);
                     await peerConnection.setRemoteDescription(new RTCSessionDescription(message.sdp));
-                    statusDiv.textContent = 'Offer received. Creating answer...';
-
-                    const answer = await peerConnection.createAnswer();
-                    await peerConnection.setLocalDescription(answer);
-                    console.log('Sending answer:', peerConnection.localDescription);
-                    sendMessage({ type: 'answer', sdp: peerConnection.localDescription });
-                    statusDiv.textContent = 'Answer sent. Waiting for remote stream...';
-
+                    statusDiv.textContent = 'Answer received. WebRTC connection established!';
                 } else if (message.type === 'candidate') {
                     console.log('Received ICE candidate:', message.candidate);
                     await peerConnection.addIceCandidate(new RTCIceCandidate(message.candidate));
                     statusDiv.textContent = 'ICE candidate received.';
-                } else {
+                } else if (message.type === 'offer') { // 이 경우는 sender가 offer를 보낸 경우 (예상치 못한 상황)
+                    console.warn('Received unexpected offer from sender. This receiver should initiate the offer.');
+                    // Optionally, handle this by creating an answer, but the primary flow is receiver-initiates.
+                    await peerConnection.setRemoteDescription(new RTCSessionDescription(message.sdp));
+                    const answer = await peerConnection.createAnswer();
+                    await peerConnection.setLocalDescription(answer);
+                    sendMessage({ type: 'answer', sdp: peerConnection.localDescription });
+                    statusDiv.textContent = 'Received unexpected offer, sent answer.';
+                }
+                else {
                     console.log('Received unknown message type:', message.type);
                 }
             } catch (error) {
@@ -146,6 +165,30 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    // 클린업 함수: 페이지를 벗어날 때 WebSocket 및 PeerConnection 해제
+    function cleanup() {
+        console.log('Performing cleanup...');
+        if (ws) {
+            ws.close();
+            ws = null;
+            console.log('WebSocket closed.');
+        }
+        if (peerConnection) {
+            peerConnection.close();
+            peerConnection = null;
+            console.log('PeerConnection closed.');
+        }
+        if (reconnectIntervalId) {
+            clearInterval(reconnectIntervalId);
+            reconnectIntervalId = null;
+            console.log('Reconnect interval cleared.');
+        }
+    }
+
     // 페이지 로드 시 WebSocket 연결 시작
     connectWebSocket();
+
+    // 페이지를 벗어날 때 클린업 함수 호출
+    window.addEventListener('beforeunload', cleanup);
+    window.addEventListener('pagehide', cleanup); // iOS Safari 등에서 beforeunload가 작동하지 않을 수 있으므로 추가
 });

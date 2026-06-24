@@ -3,18 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebRTC Home Cam - Receiver (MacBook)</title>
+    <title>WebRTC Home Cam - Receiver (Monitor)</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 20px; background-color: #f0f0f0; }
-        h1 { color: #333; }
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden; /* 스크롤바 방지 */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px; /* 콘텐츠 주변에 약간의 패딩 추가 */
+            box-sizing: border-box; /* 패딩을 높이 계산에 포함 */
+        }
+        h1 { color: #333; margin-bottom: 5px; }
+        p { margin-top: 0; margin-bottom: 10px; }
         #remoteVideo {
             width: 100%;
-            max-width: 1280px; /* 720p 해상도에 맞춰 최대 너비 설정 */
-            height: auto;
+            height: 100%; /* 사용 가능한 높이를 채움 */
+            object-fit: contain; /* 비디오 전체가 보이도록 유지 (레터박스 허용) */
             border: 1px solid #ccc;
             background-color: black;
             display: block;
-            margin: 20px auto;
+            margin: 0 auto; /* 가로 중앙 정렬 */
         }
         #status {
             margin-top: 10px;
@@ -22,7 +38,13 @@
             color: #555;
         }
         .container {
-            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            max-width: 1280px; /* 큰 화면에서 최대 너비 제한 */
         }
     </style>
 </head>
