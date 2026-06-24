@@ -1,0 +1,16 @@
+{
+  "name": "webrtc-homecam",
+  "version": "1.0.0",
+  "description": "WebRTC Home Cam project with Node.js, Express, and WebSockets",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.16.0"
+  }
+}

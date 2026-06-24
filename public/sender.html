@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Home Cam - Sender (iPhone)</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 20px; background-color: #f0f0f0; }
+        h1 { color: #333; }
+        #localVideo {
+            width: 100%;
+            max-width: 640px; /* 720p 또는 VGA 해상도에 맞춰 최대 너비 설정 */
+            height: auto;
+            border: 1px solid #ccc;
+            background-color: black;
+            display: block;
+            margin: 20px auto;
+            transform: scaleX(-1); /* 전면 카메라 사용 시 거울 모드, 후면 카메라 시 제거 */
+        }
+        #status {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #555;
+        }
+        .container {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WebRTC Home Cam - Sender</h1>
+        <p>This device is sending video stream.</p>
+        <video id="localVideo" autoplay playsinline muted></video>
+        <div id="status">Connecting...</div>
+    </div>
+    <script src="sender.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Home Cam - Receiver (MacBook)</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 20px; background-color: #f0f0f0; }
+        h1 { color: #333; }
+        #remoteVideo {
+            width: 100%;
+            max-width: 1280px; /* 720p 해상도에 맞춰 최대 너비 설정 */
+            height: auto;
+            border: 1px solid #ccc;
+            background-color: black;
+            display: block;
+            margin: 20px auto;
+        }
+        #status {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #555;
+        }
+        .container {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WebRTC Home Cam - Receiver</h1>
+        <p>Monitoring stream from sender.</p>
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div id="status">Connecting...</div>
+    </div>
+    <script src="receiver.js"></script>
+</body>
+</html>

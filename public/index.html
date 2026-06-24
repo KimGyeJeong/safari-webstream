@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Home Cam</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        video { width: 480px; height: 360px; border: 1px solid black; margin: 10px; }
+        #localVideo { transform: scaleX(-1); } /* 거울 모드 */
+    </style>
+</head>
+<body>
+    <h1>WebRTC Home Cam</h1>
+    <div>
+        <h2>Local Stream (Sender)</h2>
+        <video id="localVideo" autoplay playsinline muted></video>
+    </div>
+    <div>
+        <h2>Remote Stream (Receiver)</h2>
+        <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
