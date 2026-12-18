@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101411">
+    <title>녹화 목록 · HomeCam</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/recordings.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><p class="eyebrow">SAVED RECORDINGS</p><h1>HomeCam</h1></div></div><div class="connection-label"><span class="connection-dot"></span> 서버 저장소</div></header>
+      <nav class="page-nav" aria-label="HomeCam"><a href="/">← 홈</a><a href="/camera.html">카메라</a><a href="/viewer.html">실시간 시청</a></nav>
+      <section class="camera-card" aria-labelledby="recordings-title">
+        <div class="card-heading"><div><p class="eyebrow">RECORDINGS</p><h2 id="recordings-title">녹화 목록</h2></div><button id="refresh-recordings" class="button-link" type="button">새로고침</button></div>
+        <p id="recordings-error" class="error-message" role="alert" hidden></p>
+        <div id="recordings-list" class="recording-list"><p class="empty-state">녹화 목록을 불러오는 중…</p></div>
+        <div id="recording-player" class="recording-player" hidden>
+          <video id="recording-video" class="viewer-video" controls playsinline preload="metadata"></video>
+          <strong id="recording-name"></strong>
+        </div>
+      </section>
+      <footer>녹화 파일은 HomeCam 서버의 storage/recordings/에 저장됩니다.</footer>
+    </main>
+  </body>
+</html>

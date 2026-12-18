@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101411">
+    <title>실시간 시청 · HomeCam</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/rtc-config.js" defer></script>
+    <script src="/js/signaling.js" defer></script>
+    <script src="/js/recording.js" defer></script>
+    <script src="/js/viewer.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><p class="eyebrow">LIVE VIEWER</p><h1>HomeCam</h1></div></div><div class="connection-label"><span class="connection-dot"></span><span id="server-status">서버 연결 중…</span></div></header>
+      <nav class="page-nav" aria-label="HomeCam"><a href="/">← 홈</a><a href="/camera.html">카메라</a><a href="/recordings.html">녹화 목록</a></nav>
+      <section class="camera-card" aria-labelledby="viewer-title">
+        <div class="card-heading"><div><p class="eyebrow">AVAILABLE CAMERAS</p><h2 id="viewer-title">연결할 카메라</h2></div><button id="refresh-cameras" class="button-link" type="button">새로고침</button></div>
+        <div id="camera-list" class="recording-list"><p class="empty-state">카메라 목록을 불러오는 중…</p></div>
+        <div class="page-section">
+          <video id="remote-video" class="viewer-video" autoplay playsinline></video>
+          <div class="buttons action-row">
+            <button id="watch-stop" class="button button-secondary" type="button" disabled>시청 종료</button>
+            <button id="mute-toggle" class="button button-secondary" type="button">음소거</button>
+            <button id="fullscreen-toggle" class="button button-secondary" type="button">전체 화면</button>
+          </div>
+          <p id="connection-status" class="status-line" role="status" aria-live="polite">카메라를 선택해 시청을 시작하세요.</p>
+          <p id="viewer-error" class="error-message" role="alert" hidden></p>
+          <section class="page-section recording-controls" aria-labelledby="viewer-recording-heading">
+            <h3 id="viewer-recording-heading">이 Viewer에서 녹화</h3>
+            <div class="buttons">
+              <button id="start-recording" class="button button-primary" type="button" disabled>녹화 시작</button>
+              <button id="stop-recording" class="button button-secondary" type="button" disabled>녹화 중지</button>
+            </div>
+            <p class="status-line">녹화 상태: <span id="recording-status">시청 연결 후 녹화할 수 있습니다.</span></p>
+            <p class="status-line">경과 시간 <span id="recording-time">00:00:00</span> · <span id="recording-upload-status">업로드 대기</span></p>
+            <p id="recording-error" class="error-message" role="alert" hidden></p>
+            <p class="privacy-note">Viewer 탭이 백그라운드로 전환되면 녹화가 중단될 수 있으며, 서버에 전송된 데이터는 미완료 녹화로 보존됩니다.</p>
+          </section>
+        </div>
+      </section>
+      <footer>실시간 영상은 WebRTC P2P로 시청 기기에 직접 전송됩니다.</footer>
+    </main>
+  </body>
+</html>

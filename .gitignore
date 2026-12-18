@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Secrets / local config (TURN secret 등)
+.env
+.env.*
+!.env.example
+
+# TLS certificates & keys (로컬에서 생성; scripts/generate-cert.sh)
+server/certs/*
+!server/certs/.gitkeep
+*.pem
+*.key
+*.crt
+
+# Recordings / runtime data (개인 영상 및 메타데이터)
+recordings/
+storage/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code / AI tooling
+.claude/
+skills/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Packaging output
+*.tar.gz
+*.zip

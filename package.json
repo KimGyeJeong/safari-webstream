@@ -1,0 +1,15 @@
+{
+  "name": "web-safari-homecam",
+  "version": "1.0.0",
+  "description": "A private home camera system",
+  "main": "server/src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/src/server.js",
+    "cert": "bash scripts/generate-cert.sh"
+  },
+  "private": true,
+  "dependencies": {
+    "express": "^5.1.0",
+    "ws": "^8.22.1"
+  }
+}

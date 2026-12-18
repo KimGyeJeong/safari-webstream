@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101411">
+    <title>HomeCam</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/home.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">PERSONAL SECURITY</p>
+            <h1>HomeCam</h1>
+          </div>
+        </div>
+        <div class="connection-label"><span id="health-dot" class="connection-dot"></span> <span id="health-status">서버 확인 중…</span></div>
+      </header>
+
+      <section class="camera-card home-card" aria-labelledby="home-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">PRIVATE HOME CAMERA</p>
+            <h2 id="home-title">HomeCam</h2>
+          </div>
+        </div>
+        <nav class="home-links" aria-label="HomeCam 기능">
+          <a class="nav-card" href="/camera.html"><span>01</span><strong>카메라</strong><small>iPhone 촬영 및 송출</small></a>
+          <a class="nav-card" href="/viewer.html"><span>02</span><strong>실시간 시청</strong><small>연결된 카메라 보기</small></a>
+          <a class="nav-card" href="/recordings.html"><span>03</span><strong>녹화 목록</strong><small>저장된 영상 재생</small></a>
+          <a class="nav-card" href="/guide.html"><span>04</span><strong>사용 설명서</strong><small>설정 및 외부 접속 방법</small></a>
+        </nav>
+        <p class="privacy-note">카메라 사용은 HTTPS 연결에서만 가능합니다. 화면 잠금 또는 Safari 백그라운드 전환 시 촬영이 중단될 수 있습니다.</p>
+      </section>
+
+      <footer>HomeCam <span>·</span> 집 Wi-Fi에서는 LAN 주소로, 외부망에서는 Tailscale 주소(https://100.x.y.z:3443)로 접속하세요.</footer>
+    </main>
+  </body>
+</html>
